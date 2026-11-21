@@ -1,0 +1,4 @@
+trial_num,variant,box_cm,start_d_mm,start_angle_deg,start_lateral_mm,status,a_cm,b_cm,heading_deg,inside,rest_x_from_centre_mm,rest_y_from_centre_mm,edge_angle_est_deg,box_l_mm,note
+1,2,9.5,200.0,0.0,0.0,COMPLETE,12.65,5.38,-6.44,no,6.5,-0.8,0.00,97.0,A-like 9.5 square
+2,2,14.0,200.0,0.0,0.0,COMPLETE,14.28,7.53,-6.25,yes,0.0,0.4,0.00,141.6,A-like 14 square
+3,2,18.0,200.0,0.0,0.0,COMPLETE,16.48,9.71,-5.65,yes,0.2,-0.1,0.00,184.2,A-like 18 square
