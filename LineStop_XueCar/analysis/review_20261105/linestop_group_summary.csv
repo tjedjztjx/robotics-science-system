@@ -1,0 +1,5 @@
+,confirm_delay_ms,confirm_delay_ms,confirm_delay_ms,left_coast_mm,left_coast_mm,left_coast_mm,right_coast_mm,right_coast_mm,right_coast_mm,mean_coast_mm,mean_coast_mm,mean_coast_mm,mean_first_cross_to_rest_mm,mean_first_cross_to_rest_mm,mean_first_cross_to_rest_mm,tape_overshoot_mm,tape_overshoot_mm,tape_overshoot_mm
+,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std
+drive_pwm,,,,,,,,,,,,,,,,,,
+80,10,10.0,0.0,10,29.29,0.52,10,29.83,1.42,10,29.57,0.93,10,34.77,0.91,10,37.77,1.38
+160,10,10.0,0.0,10,102.34,1.7,10,102.96,1.78,10,102.65,1.66,10,114.35,1.66,10,118.74,3.65

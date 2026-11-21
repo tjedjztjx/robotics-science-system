@@ -1,0 +1,3 @@
+# Session notes: 20261105_edge_profile
+Robot: Xue's. J and Xue measured together (J, 17:26). Logger stopped when the robot was unplugged after 16 records; continue later in a new folder. Open: J to confirm whether the 214 press was missed (records 15/16 look like 197/205) and whether record 2 was truly on tape (reads white).
+- J, 17:48: measured jointly by J and Xue; 214 "may have been missed" and record 2 "may not have been on tape". Not certain, so treat records 2, 15, 16 as unverified and leave them out of the fitted profile. Raw data kept; plan.csv unchanged. Records 3-14 follow the plan (190-212 mm).

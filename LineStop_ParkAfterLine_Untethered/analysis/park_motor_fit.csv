@@ -1,0 +1,7 @@
+wheel,segment,v_target_cps,delay_ms,rate_cps2,rms_counts,n_points
+left,start_0_to_120,1522.0,100,5000,8.18,395
+left,slow_120_to_60,810.0,42,3500,1.4,180
+left,stop_60_to_0,0.0,6,3750,2.11,1000
+right,start_0_to_120,1544.0,66,5000,7.8,395
+right,slow_120_to_60,870.0,36,3500,1.61,180
+right,stop_60_to_0,0.0,4,4250,2.0,1000

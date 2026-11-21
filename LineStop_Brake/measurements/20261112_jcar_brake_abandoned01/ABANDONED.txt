@@ -1,0 +1,2 @@
+Abandoned 2026-11-12 17:27 UTC: J stopped the capture after trial 1 (BRAKE_MS 0) and asked to restart.
+Kept per raw-data rule; not used in analysis. Reason given by J (17:31 UTC): forgot to measure trial 1 and picked the car up.

@@ -1,0 +1,7 @@
+attempt,measure_num,front_seam_from_paper_seam_mm,used
+first,1,223.8,no
+first,2,235.1,no
+first,3,228.3,no
+recheck,1,200.1,yes
+recheck,2,203.1,yes
+recheck,3,203.5,yes

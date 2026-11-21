@@ -1,0 +1,11 @@
+car,trial,box_cm,firmware_folder,a_cm,b_cm,on_line_yes_no,time,battery,notes
+X,1,9.5,XueCar_v2_box95,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,2,9.5,XueCar_v2_box95,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,3,9.5,XueCar_v2_box95,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,4,9.5,XueCar_v2_box95,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,5,9.5,XueCar_v2_box95,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,1,18,XueCar_v2_box180,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,2,18,XueCar_v2_box180,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,3,18,XueCar_v2_box180,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,4,18,XueCar_v2_box180,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+X,5,18,XueCar_v2_box180,,,,,fully charged 4x1.2V 1000mAh NiMH (not measured),

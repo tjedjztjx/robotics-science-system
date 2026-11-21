@@ -1,0 +1,10 @@
+#TRIAL_BEGIN,6,433005
+#TRIAL_CONFIG,6,LineStop_park_closedloop_xue_v2_box180,steer_kp=0.200,steer_max_pwm=20,team=HutongRacers,mode=TRIAL,update_ms=10,baseline_ms=1000,drive_timeout_ms=4000,after_stop_ms=2000,drive_pwm=120,confirm_samples=2,slow_pwm=60,target_past_line_mm=150.5,coast_lead_mm=31.4,slow_timeout_ms=3000,thr_dn2=1981,thr_dn3=1418,thr_dn4=2054
+#CMD,6,BASELINE,433071,433071,0,0,1
+#CMD,6,DRIVE,434074,434074,120,120,1
+#CMD,6,LINE_SLOW,434897,434897,60,60,1
+#LINE_DETECTED,6,434897,DN3,7478,7446,first_cross_sample=181,first_cross_ts=434887,confirm_sample=182
+#CMD,6,PARK_STOP,435360,435360,0,0,1
+#PARK_STOP,6,435360,REACHED,423,431,travelled_mm=119.8
+#CMD,6,FINAL_STOP,437373,437373,0,0,1
+#TRIAL_END,6,COMPLETE

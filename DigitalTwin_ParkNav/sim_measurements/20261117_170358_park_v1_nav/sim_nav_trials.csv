@@ -1,0 +1,4 @@
+trial_num,mode,start_pose,status,a_cm,b_cm,heading_err_deg,spin_enc_deg,spin_true_deg,rest_x_mm,rest_y_mm,rest_theta_deg
+1,spin,1,COMPLETE,,,,340.3,376.8,-38.4,48.0,466.82
+2,goto,1,COMPLETE,14.34,-1.57,-0.21,0.0,,-640.9,70.1,179.79
+3,goto,2,COMPLETE,14.37,13.26,-0.93,0.0,,-641.2,217.8,179.07

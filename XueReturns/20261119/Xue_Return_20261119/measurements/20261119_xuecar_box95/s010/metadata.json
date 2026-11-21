@@ -1,0 +1,27 @@
+{
+  "source": "on-robot flash log (untethered)",
+  "dumped_utc": "2026-11-19T16:42:00.926896+00:00",
+  "port": "COM8",
+  "session": 10,
+  "files": [
+    "s010_t00.log",
+    "s010_t01.log",
+    "s010_t02.log",
+    "s010_t03.log",
+    "s010_t04.log",
+    "s010_t05.log"
+  ],
+  "trial_status": {
+    "1": "COMPLETE",
+    "2": "COMPLETE",
+    "3": "COMPLETE",
+    "4": "COMPLETE",
+    "5": "COMPLETE"
+  },
+  "complete_trials": 5,
+  "row_count": 2035,
+  "rejected_line_count": 0,
+  "battery_voltage": "not measured",
+  "timestamp_semantics": "encoder-read completion time; approximate snapshot time",
+  "firmware_sha256": {}
+}

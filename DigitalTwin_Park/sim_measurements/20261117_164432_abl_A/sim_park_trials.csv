@@ -1,0 +1,4 @@
+trial_num,box_inner_mm,controller,coast_lead_mm,status,detect_channel,a_cm,b_cm,heading_deg,encoder_line_to_rest_mm,travelled_at_stop_mm,on_tape,rest_x_mm,rest_y_from_lane_mm
+1,140,open,21.5,COMPLETE,DN2,12.32,7.00,0.00,108.9,108.9,no,75.75,0.00
+2,140,closed,21.5,COMPLETE,DN2,12.32,7.00,0.00,108.9,108.9,no,75.75,0.00
+3,95,closed,35.0,COMPLETE,DN2,8.73,4.75,0.00,73.0,73.0,yes,39.75,0.00

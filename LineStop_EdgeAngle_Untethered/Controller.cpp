@@ -1,0 +1,229 @@
+#include "Controller.h"
+
+void Controller_c::printConfig(const char *tag) {
+  flashLog.printf("#%s,%lu,LineStop_edge_angle_v1,steer_kp=%.3f,steer_max_pwm=%d,team=%s,mode=%s,update_ms=%lu,baseline_ms=%lu,drive_timeout_ms=%lu,after_stop_ms=%lu,drive_pwm=%d,confirm_samples=%u,slow_pwm=%d,target_past_line_mm=%.1f,coast_lead_mm=%.1f,slow_timeout_ms=%lu",
+    tag, trial_num, STEER_KP, STEER_MAX_PWM, team, CALIBRATE_MODE ? "CALIBRATE" : "TRIAL", UPDATE_INTERVAL_MS, BASELINE_MS,
+    DRIVE_TIMEOUT_MS, AFTER_STOP_MS, drivePwm(), CONFIRM_SAMPLES, SLOW_PWM, TARGET_PAST_LINE_MM,
+    COAST_LEAD_MM, SLOW_TIMEOUT_MS);
+  for (uint8_t i = 0; i < N_DETECT; ++i)
+    flashLog.printf(",thr_dn%u=%u", DETECT_CHANNEL[i] + 1, LINE_THRESHOLD[i]);
+  flashLog.println();
+}
+
+const char *Controller_c::phaseName() {
+  switch (phase) {
+    case BASELINE: return "BASELINE";
+    case DRIVING: return "DRIVING";
+    case SLOWING: return "SLOWING";
+    case STOPPING: return "STOPPING";
+    default: return "OTHER";
+  }
+}
+
+bool Controller_c::thresholdsSet() {
+  for (uint8_t i = 0; i < N_DETECT; ++i)
+    if (LINE_THRESHOLD[i] == 0) return false;
+  return true;
+}
+
+void Controller_c::begin(Robot_c &robot, const char *team_name) {
+  team = team_name;
+  if (!CALIBRATE_MODE)
+    flashLog.println("trial_num,sample_num,timestamp_ms,requested_left_pwm,requested_right_pwm,left_encoder_count,right_encoder_count,dn1,dn2,dn3,dn4,dn5,state");
+  printConfig("CONFIG");
+  if (!command(robot, 0, 0, "BOOT_STOP")) { fail(robot, "BOOT_STOP_NOT_ACKNOWLEDGED"); return; }
+  if (CALIBRATE_MODE) flashLog.println("#CAL_HEADER,timestamp_ms,dn1,dn2,dn3,dn4,dn5");
+  else if (!thresholdsSet()) flashLog.println("#WARNING,LINE_THRESHOLD_NOT_SET,trials_refused");
+  else flashLog.println("#READY,place_robot_before_line_then_press_button_once");
+}
+
+bool Controller_c::buttonEdge(unsigned long now) {
+  bool pressed = digitalRead(3) == LOW;
+  if (pressed != raw_pressed) { raw_pressed = pressed; button_change_ts = now; }
+  if (now - button_change_ts >= 40 && stable_pressed != raw_pressed) {
+    stable_pressed = raw_pressed;
+    return stable_pressed;
+  }
+  return false;
+}
+
+bool Controller_c::command(Robot_c &robot, int left, int right, const char *label) {
+  unsigned long before = robot.getMillis();
+  bool ok = robot.setMotorPWM(left, right);
+  unsigned long after = robot.getMillis();
+  // Command request/acknowledgement times are not physical actuation times.
+  flashLog.printf("#CMD,%lu,%s,%lu,%lu,%d,%d,%u\n", trial_num, label, before, after, left, right, ok ? 1U : 0U);
+  return ok;
+}
+
+void Controller_c::fail(Robot_c &robot, const char *reason) {
+  robot.setMotorPWM(0, 0);
+  phase = FAULT;
+  robot.setLED(255, 0, 0, 50);
+  flashLog.printf("#FAULT,%lu,%s\n", trial_num, reason);
+  flashLog.printf("#TRIAL_END,%lu,FAULT\n", trial_num);
+}
+
+bool Controller_c::sample(Robot_c &robot) {
+  unsigned long read_start = robot.getMillis();
+  if (!robot.getEncoders()) { fail(robot, "ENCODER_READ_FAILED"); return false; }
+  if (!robot.getSurfaceSensors()) { fail(robot, "SURFACE_READ_FAILED"); return false; }
+  unsigned long read_end = robot.getMillis();
+  // Only successful reads become rows; timestamp approximates read completion.
+  if (read_end - read_start > 3) flashLog.printf("#SLOW_READ,%lu,%lu,%lu\n", trial_num, read_start, read_end);
+  const uint16_t *dn = robot.surface.reading;
+  flashLog.printf("%lu,%lu,%lu,%d,%d,%ld,%ld,%u,%u,%u,%u,%u,%s\n", trial_num, sample_num, read_end,
+    robot.getLeftMotorPWM(), robot.getRightMotorPWM(),
+    (long)robot.getLeftEncoderCount(), (long)robot.getRightEncoderCount(),
+    dn[0], dn[1], dn[2], dn[3], dn[4], phaseName());
+  ++sample_num;
+  return true;
+}
+
+// Returns the index into DETECT_CHANNEL of the first channel whose reading has
+// been >= threshold for CONFIRM_SAMPLES consecutive samples, or -1.
+int Controller_c::checkLine(const uint16_t *dn, unsigned long ts) {
+  int hit = -1;
+  for (uint8_t i = 0; i < N_DETECT; ++i) {
+    if (dn[DETECT_CHANNEL[i]] >= LINE_THRESHOLD[i]) {
+      if (above_count[i] == 0) { first_cross_sample[i] = sample_num - 1; first_cross_ts[i] = ts; }
+      if (above_count[i] < 255) ++above_count[i];
+      if (above_count[i] >= CONFIRM_SAMPLES && hit < 0) hit = i;
+    } else {
+      above_count[i] = 0;
+    }
+  }
+  return hit;
+}
+
+void Controller_c::calibrate(Robot_c &robot, unsigned long now) {
+  if (now - cal_ts < CALIBRATE_PRINT_MS) return;
+  cal_ts = now;
+  if (!robot.getSurfaceSensors()) { flashLog.println("#CAL_READ_FAILED"); return; }
+  const uint16_t *dn = robot.surface.reading;
+  flashLog.printf("#CAL,%lu,%u,%u,%u,%u,%u\n", now, dn[0], dn[1], dn[2], dn[3], dn[4]);
+  // Hand-marking aid: green while any detection channel reads >= its
+  // threshold, so the trigger point can be found by pushing the robot slowly.
+  bool black = false;
+  for (uint8_t i = 0; i < N_DETECT; ++i)
+    if (dn[DETECT_CHANNEL[i]] >= LINE_THRESHOLD[i]) black = true;
+  robot.setLED(0, black ? 255 : 0, 0, black ? 35 : 0);
+}
+
+void Controller_c::update(Robot_c &robot, RobotWifiAP_c &server) {
+  (void)server; // Logs Serial CSV, not Digital Twin telemetry.
+  unsigned long now = robot.getMillis();
+  if (!update_timer.isReady(now)) return;
+  update_timer.resetTimer(now);
+  if (phase == FAULT) { robot.setMotorPWM(0, 0); return; }
+  if (CALIBRATE_MODE) { calibrate(robot, now); return; }
+  bool pressed = buttonEdge(now);
+  if (phase == WAITING || phase == FINISHED) {
+    if (!pressed) {
+      if (now - ready_ts >= 1000) {
+        ready_ts = now;
+        flashLog.println(thresholdsSet() ? "#READY,place_robot_before_line_then_press_button_once"
+                                       : "#WARNING,LINE_THRESHOLD_NOT_SET,trials_refused");
+      }
+      return;
+    }
+    if (!thresholdsSet()) { flashLog.println("#REFUSED,LINE_THRESHOLD_NOT_SET"); return; }
+    if (trial_num >= N_SEQUENCE) { flashLog.println("#REFUSED,SEQUENCE_DONE"); return; }
+    if (flashLog.ok() && !flashLog.hasRoom()) {
+      flashLog.println("#REFUSED,FLASH_NEARLY_FULL"); robot.setLED(255, 0, 255, 50); return;
+    }
+    ++trial_num; sample_num = 0; timed_out = false;
+    flashLog.printf("#TRIAL_BEGIN,%lu,%lu\n", trial_num, now);
+    printConfig("TRIAL_CONFIG");
+    if (!command(robot, 0, 0, "BASELINE")) { fail(robot, "BASELINE_COMMAND_FAILED"); return; }
+    phase = BASELINE; phase_start = robot.getMillis(); robot.setLED(0, 0, 255, 35);
+  } else if (pressed) {
+    if (!command(robot, 0, 0, "BUTTON_ABORT")) { fail(robot, "ABORT_COMMAND_FAILED"); return; }
+    phase = FINISHED; robot.setLED(255, 80, 0, 35);
+    flashLog.printf("#TRIAL_END,%lu,ABORTED\n", trial_num);
+    return;
+  }
+  now = robot.getMillis();
+  if (phase == BASELINE && now - phase_start >= BASELINE_MS) {
+    for (uint8_t i = 0; i < N_DETECT; ++i) above_count[i] = 0;
+    drive_left = (long)robot.getLeftEncoderCount(); drive_right = (long)robot.getRightEncoderCount();
+    for (int i = 0; i < 5; ++i) edge_s[i] = -1;
+    first_s = -1;
+    if (!command(robot, drivePwm(), drivePwm(), "DRIVE")) { fail(robot, "DRIVE_COMMAND_FAILED"); return; }
+    phase = DRIVING; phase_start = robot.getMillis(); robot.setLED(0, 255, 0, 35);
+  }
+  if (phase != BASELINE && phase != DRIVING && phase != SLOWING && phase != STOPPING) return;
+  Phase sampled = phase;
+  if (!sample(robot)) return;
+  if (sampled == DRIVING) {
+    unsigned long ts = robot.getMillis();
+    // Edge-angle: wheel travel since DRIVE at each channel's first black sample.
+    float s_now = 0.5f * (float)(((long)robot.getLeftEncoderCount() - drive_left) +
+                                 ((long)robot.getRightEncoderCount() - drive_right)) * MM_PER_COUNT;
+    const uint16_t *dn = robot.surface.reading;
+    for (int i = 0; i < 5; ++i) {
+      if (edge_s[i] < 0 && dn[i] >= EDGE_THRESHOLD[i]) {
+        edge_s[i] = s_now;
+        flashLog.printf("#EDGE_HIT,%lu,%lu,DN%d,%u,s_mm=%.1f\n", trial_num, ts, i + 1, dn[i], s_now);
+        if (first_s < 0) first_s = s_now;
+      }
+    }
+    bool all = true;
+    for (int i = 0; i < 5; ++i) if (edge_s[i] < 0) all = false;
+    int hit = (first_s >= 0 && (all || s_now - first_s >= EDGE_PAST_MM)) ? 0 : -1;
+    if (hit >= 0) {
+      if (!command(robot, 0, 0, "EDGE_STOP")) { fail(robot, "STOP_COMMAND_FAILED"); return; }
+      if (edge_s[0] >= 0 && edge_s[4] >= 0)
+        flashLog.printf("#EDGE_ANGLE,%lu,s1=%.1f,s2=%.1f,s3=%.1f,s4=%.1f,s5=%.1f,angle_deg=%.2f\n", trial_num,
+          edge_s[0], edge_s[1], edge_s[2], edge_s[3], edge_s[4], degrees(atan2f(edge_s[4] - edge_s[0], DN15_SPACING_MM)));
+      else
+        flashLog.printf("#EDGE_ANGLE,%lu,INCOMPLETE,s1=%.1f,s5=%.1f\n", trial_num, edge_s[0], edge_s[4]);
+      phase = STOPPING; phase_start = robot.getMillis(); robot.setLED(255, 0, 255, 35);
+    } else if (false) {
+      line_left = (long)robot.getLeftEncoderCount(); line_right = (long)robot.getRightEncoderCount();
+      if (!command(robot, SLOW_PWM, SLOW_PWM, "LINE_SLOW")) { fail(robot, "SLOW_COMMAND_FAILED"); return; }
+      // Counts are from the row just printed, i.e. at the confirming sample.
+      flashLog.printf("#LINE_DETECTED,%lu,%lu,DN%u,%ld,%ld,first_cross_sample=%lu,first_cross_ts=%lu,confirm_sample=%lu\n",
+        trial_num, ts, DETECT_CHANNEL[hit] + 1,
+        (long)robot.getLeftEncoderCount(), (long)robot.getRightEncoderCount(),
+        first_cross_sample[hit], first_cross_ts[hit], sample_num - 1);
+      // LED: yellow while slowing, blue while coasting.
+      phase = SLOWING; phase_start = robot.getMillis(); robot.setLED(255, 255, 0, 35);
+    } else if (ts - phase_start >= DRIVE_TIMEOUT_MS) {
+      if (!command(robot, 0, 0, "TIMEOUT_STOP")) { fail(robot, "STOP_COMMAND_FAILED"); return; }
+      flashLog.printf("#LINE_TIMEOUT,%lu,%lu,%ld,%ld\n", trial_num, ts,
+        (long)robot.getLeftEncoderCount(), (long)robot.getRightEncoderCount());
+      timed_out = true;
+      phase = STOPPING; phase_start = robot.getMillis(); robot.setLED(255, 80, 0, 35);
+    } else if (!steer(robot, DRIVE_PWM)) { return; }
+  } else if (sampled == SLOWING) {
+    // Counts from the row just printed.
+    long dl = (long)robot.getLeftEncoderCount() - line_left;
+    long dr = (long)robot.getRightEncoderCount() - line_right;
+    float travelled_mm = 0.5f * (float)(dl + dr) * MM_PER_COUNT;
+    bool reached = travelled_mm >= TARGET_PAST_LINE_MM - COAST_LEAD_MM;
+    bool slow_timeout = robot.getMillis() - phase_start >= SLOW_TIMEOUT_MS;
+    if (reached || slow_timeout) {
+      if (!command(robot, 0, 0, reached ? "PARK_STOP" : "SLOW_TIMEOUT_STOP")) { fail(robot, "STOP_COMMAND_FAILED"); return; }
+      flashLog.printf("#PARK_STOP,%lu,%lu,%s,%ld,%ld,travelled_mm=%.1f\n", trial_num, robot.getMillis(),
+        reached ? "REACHED" : "SLOW_TIMEOUT", dl, dr, travelled_mm);
+      if (!reached) timed_out = true;
+      phase = STOPPING; phase_start = robot.getMillis(); robot.setLED(0, 0, 255, 35);
+    } else if (!steer(robot, SLOW_PWM)) { return; }
+  } else if (sampled == STOPPING && robot.getMillis() - phase_start >= AFTER_STOP_MS) {
+    if (!command(robot, 0, 0, "FINAL_STOP")) { fail(robot, "FINAL_STOP_COMMAND_FAILED"); return; }
+    phase = FINISHED; robot.setLED(0, 0, 0, 0);
+    flashLog.printf("#TRIAL_END,%lu,%s\n", trial_num, timed_out ? "TIMEOUT" : "COMPLETE");
+  }
+}
+
+// Heading hold: no #CMD line per tick (the requested PWM is in every CSV row).
+bool Controller_c::steer(Robot_c &robot, int base) {
+  long e = ((long)robot.getRightEncoderCount() - drive_right) - ((long)robot.getLeftEncoderCount() - drive_left);
+  float u = STEER_KP * (float)e;
+  if (u > STEER_MAX_PWM) u = STEER_MAX_PWM;
+  if (u < -STEER_MAX_PWM) u = -STEER_MAX_PWM;
+  int ui = (int)lroundf(u);
+  if (!robot.setMotorPWM(base + ui, base - ui)) { fail(robot, "STEER_COMMAND_FAILED"); return false; }
+  return true;
+}

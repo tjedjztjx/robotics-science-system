@@ -1,0 +1,46 @@
+condition,drive_pwm,model,n,mae_post_cps,coast_meas,coast_pred,coast_err_pct
+air,-120,delay + lag,10,121.6,230.6,284.6,23.9
+air,-120,delay + slew,10,50.4,230.6,228.3,-0.6
+air,-120,first-order lag,10,210.4,230.6,291.1,26.7
+air,-120,instantaneous,10,514.7,230.6,0.0,-100.0
+air,-120,slew,10,83.8,230.6,198.3,-13.7
+air,60,delay + lag,10,133.7,81.4,142.3,74.8
+air,60,delay + slew,10,25.8,81.4,77.6,-4.7
+air,60,first-order lag,10,143.9,81.4,145.5,78.8
+air,60,instantaneous,10,182.1,81.4,0.0,-100.0
+air,60,slew,10,70.3,81.4,49.8,-38.9
+air,80,delay + lag,10,140.5,133.3,199.2,49.6
+air,80,delay + slew,10,35.2,133.3,129.1,-3.0
+air,80,first-order lag,10,174.6,133.3,203.7,53.0
+air,80,instantaneous,10,298.2,133.3,0.0,-100.0
+air,80,slew,10,81.2,133.3,97.4,-26.8
+air,120,delay + lag,10,110.5,261.2,303.6,16.6
+air,120,delay + slew,10,48.3,261.2,254.0,-2.5
+air,120,first-order lag,10,231.3,261.2,310.5,19.2
+air,120,instantaneous,10,582.0,261.2,0.0,-100.0
+air,120,slew,10,96.3,261.2,225.6,-13.4
+air,160,delay + lag,10,152.2,398.3,398.4,0.2
+air,160,delay + slew,10,99.8,398.3,402.5,1.3
+air,160,first-order lag,10,293.1,398.3,407.5,2.5
+air,160,instantaneous,10,885.6,398.3,0.0,-100.0
+air,160,slew,10,146.4,398.3,389.5,-1.9
+air,200,delay + lag,10,149.6,402.9,395.6,-1.9
+air,200,delay + slew,10,82.5,402.9,397.9,-1.4
+air,200,first-order lag,10,296.8,402.9,404.6,0.4
+air,200,instantaneous,10,898.5,402.9,0.0,-100.0
+air,200,slew,10,143.3,402.9,384.3,-4.8
+floor,80,delay + lag,20,124.9,121.2,180.2,48.8
+floor,80,delay + slew,20,49.4,121.2,110.6,-8.7
+floor,80,first-order lag,20,143.9,121.2,184.3,52.2
+floor,80,instantaneous,20,269.4,121.2,0.0,-100.0
+floor,80,slew,20,93.1,121.2,79.8,-34.2
+floor,120,delay + lag,20,96.9,253.5,278.4,10.0
+floor,120,delay + slew,20,86.8,253.5,220.4,-12.9
+floor,120,first-order lag,20,210.9,253.5,284.7,12.5
+floor,120,instantaneous,20,563.6,253.5,0.0,-100.0
+floor,120,slew,20,142.5,253.5,190.1,-24.9
+floor,160,delay + lag,20,159.9,390.6,360.5,-7.7
+floor,160,delay + slew,20,119.2,390.6,339.5,-13.2
+floor,160,first-order lag,20,298.9,390.6,368.7,-5.6
+floor,160,instantaneous,20,868.3,390.6,0.0,-100.0
+floor,160,slew,20,171.9,390.6,319.0,-18.4

@@ -1,0 +1,1 @@
+J's robot, wheels off floor, PWM 80, 3 trials, 2026-11-05 about 17:45, run to diagnose the floor left/right change. Speeds about 1011/1087 L/R, coast about 134/134 counts. 2026-10-21 PWM 80 was about 1027/1092, coast about 134/131. Not part of the formal Phase 1 batch. Controller.h restored to its previous TEST_PWM = -120 afterwards.

@@ -1,0 +1,19 @@
+{
+  "rows": 601,
+  "trial_num": 6,
+  "sample_interval_ms": {
+    "count": 600.0,
+    "mean": 10.003333333333334,
+    "std": 0.11551823662902184,
+    "min": 9.0,
+    "25%": 10.0,
+    "50%": 10.0,
+    "75%": 10.0,
+    "max": 11.0
+  },
+  "stop_request_ms": 206977,
+  "stop_ack_ms": 206977,
+  "total_left_count_change": 1491,
+  "total_right_count_change": 1556,
+  "boundary": "one unloaded wheel trial; no chassis distance or reliability rate inferred"
+}

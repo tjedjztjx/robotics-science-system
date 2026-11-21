@@ -1,0 +1,7 @@
+pwm,wheel,direction,n_trials,v0_mean_cps,coast_measured_mean,coast_measured_std,coast_predicted_mean,coast_error_pct,rms_cps,mean_resid_0_100ms,mean_resid_100_250ms,mean_resid_250_500ms
+-120,left,reverse,5,1467.4,244.6,3.0,241.2,-1.4,44.7,-26.3,34.2,4.6
+-120,right,reverse,5,1481.2,216.4,3.1,209.4,-3.2,55.4,-25.7,57.2,4.0
+60,left,forward,5,742.7,80.4,3.0,82.3,2.4,36.2,-38.0,12.8,0.0
+60,right,forward,5,796.7,82.4,2.2,80.1,-2.8,49.9,-32.7,37.8,0.0
+200,left,forward,5,1951.7,393.2,11.4,390.6,-0.7,54.0,-29.8,33.9,2.1
+200,right,forward,5,2233.4,412.6,11.1,416.0,0.8,64.4,-24.8,-4.3,-0.9

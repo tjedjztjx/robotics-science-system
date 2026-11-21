@@ -1,0 +1,2 @@
+- USB route (J, 17:36): very slack and almost the same as earlier in the day.
+- Taken after the re-plug; see ../20261105_control_pwm080/session_notes.md before merging with the formal batches.

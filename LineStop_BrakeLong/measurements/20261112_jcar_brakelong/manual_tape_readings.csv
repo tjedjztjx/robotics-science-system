@@ -1,0 +1,14 @@
+# Manual readings, J's car, LineStop_BrakeLong, 2026-11-12 (J in chat 18:04 UTC). Unit cm.
+# seam_to_bumper_mid: paper seam to bumper centre slit (past-trigger = reading*10 - 207.3 mm).
+# to_right_edge: bumper centre slit to right long edge (start 15 cm).
+# J: the longer the brake, the more the final heading turned right after the line.
+trial_num,brake_ms,seam_to_bumper_mid,to_right_edge
+1,0,29.70,12.5
+2,150,29.78,10.74
+3,250,28.35,10.64
+4,250,28.40,11.5
+5,0,29.88,12.76
+6,150,29.72,13.00
+7,150,29.35,14.00
+8,250,28.50,12.60
+9,0,29.70,11.50

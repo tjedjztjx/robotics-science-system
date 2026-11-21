@@ -1,0 +1,7 @@
+# From Xue_diag_readings_20261119.xlsx (Xue, via J 17:50 UTC). s011_t01 = accidental start, no readings (Xue).
+trial,d0_cm,a_cm,b_cm,on_line_yes_no,time,battery,notes
+2,20.6,12.2,4.5,no,17:15,fully charged 4x1.2V 1000mAh NiMH (not measured),
+3,20.62,12.5,5.67,yes,17:16,fully charged 4x1.2V 1000mAh NiMH (not measured),
+4,20.55,12.31,4.9,yes,17:17,fully charged 4x1.2V 1000mAh NiMH (not measured),
+5,20.71,12.3,5.14,yes,17:19,fully charged 4x1.2V 1000mAh NiMH (not measured),
+6,20.6,12.5,5.0,yes,17:20,fully charged 4x1.2V 1000mAh NiMH (not measured),

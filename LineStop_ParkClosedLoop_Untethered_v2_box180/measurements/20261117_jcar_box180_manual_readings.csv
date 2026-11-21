@@ -1,0 +1,8 @@
+# J's car, closed loop v2 (lead 35), 18 cm box, 2026-11-17. J in chat 16:51 UTC (after predictions locked 16:35). Unit cm.
+# a: entry tape outer edge -> bumper centre slit (target 16.25). b: bumper centre slit -> box inner side on the car's LEFT (target 9).
+reading,a_cm,b_cm
+1,16.61,5.31
+2,16.5,6.5
+3,16.71,8.64
+4,16.72,10.05
+5,16.32,9.28

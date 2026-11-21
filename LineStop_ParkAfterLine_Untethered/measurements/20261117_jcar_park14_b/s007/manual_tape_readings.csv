@@ -1,0 +1,8 @@
+# J's car, open loop, 14 cm box, 2026-11-17 (J in chat 14:26 UTC). Unit cm.
+# a: entry tape outer edge -> bumper centre slit (target 14.25). b: bumper centre slit -> box LOWER inner side (target 7).
+trial_num,a_cm,b_cm
+1,15,1
+2,15.10,2.42
+3,15,2.83
+4,15.64,0.9
+5,15,1.5

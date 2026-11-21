@@ -1,0 +1,23 @@
+car,session,trial,box_cm,controller,firmware_folder,a_cm,b_cm,on_line_yes_no,time,notes
+X,2,1,14,open,ParkOpenLoop_XueCar,14.50,9,no,15:13,
+X,2,2,14,open,ParkOpenLoop_XueCar,15,9.5,no,15:13,
+X,2,3,14,open,ParkOpenLoop_XueCar,14.5,11,yes,15:13,
+X,2,4,14,open,ParkOpenLoop_XueCar,15,10,yes,15:14,
+X,2,5,14,open,ParkOpenLoop_XueCar,15,9.72,no,15:14,
+X,2,6,14,open,ParkOpenLoop_XueCar,14.65,10.5,yes,15:15,extra 6th trial in this block (planned 5); kept
+J,,-,9.5,closed,ParkClosedLoop_JCar,,,,,block 3 not run: upload to J car failed (COM3 busy/semaphore timeout)
+X,4,1,14,closed,ParkClosedLoop_XueCar,15.2,9.6,no,15:54,very close to the tape but not touching
+X,4,2,14,closed,ParkClosedLoop_XueCar,15.3,8.5,no,15:54,very close to the tape but not touching
+X,4,3,14,closed,ParkClosedLoop_XueCar,15,9,no,15:55,very close to the tape but not touching
+X,4,4,14,closed,ParkClosedLoop_XueCar,15.3,8.1,no,15:55,very close to the tape but not touching
+X,4,5,14,closed,ParkClosedLoop_XueCar,15.4,9.4,no,15:55,very close to the tape but not touching
+J,,1,18,closed,ParkClosedLoop_JCar,,,,,
+J,,2,18,closed,ParkClosedLoop_JCar,,,,,
+J,,3,18,closed,ParkClosedLoop_JCar,,,,,
+J,,4,18,closed,ParkClosedLoop_JCar,,,,,
+J,,5,18,closed,ParkClosedLoop_JCar,,,,,
+X,,1,9.5,closed,ParkClosedLoop_XueCar,13,5.5,yes,16:21,
+X,,2,9.5,closed,ParkClosedLoop_XueCar,13.5,6,yes,16:22,
+X,,3,9.5,closed,ParkClosedLoop_XueCar,13.2,7,yes,16:22,
+X,,4,9.5,closed,ParkClosedLoop_XueCar,13.4,7.5,yes,16:22,
+X,,5,9.5,closed,ParkClosedLoop_XueCar,13.2,8,yes,16:23,

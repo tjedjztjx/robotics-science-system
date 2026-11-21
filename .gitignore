@@ -1,0 +1,18 @@
+# Arduino / Python build output
+build/
+__pycache__/
+*.pyc
+*.o
+*.d
+*.elf
+*.map
+*.bin
+# re-run outputs of run_all_analysis.py
+_repro/
+_github_export/
+# course material and private notes (kept on the laptop only)
+*.pptx
+Recommended Reading/
+Reports/
+handoffs/
+notes/contributions.md

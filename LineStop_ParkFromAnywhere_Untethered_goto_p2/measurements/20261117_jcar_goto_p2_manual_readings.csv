@@ -1,0 +1,10 @@
+# J's car, ParkFromAnywhere v3 goto start pose 2 (map (70,45) cm, heading +x_map), 14 cm box, 2026-11-17, J in chat 17:58 UTC
+# (after predictions locked 17:27). Unit cm. a: entry tape outer edge -> bumper centre slit (target 14.25).
+# b = front: bumper centre slit -> box lower inner side (target 7). rear: rear centre -> box lower inner side.
+# heading error (deg, + = nose toward the lower side) = atan((rear - b)/9.5).
+reading,a_cm,b_cm,rear_cm
+1,14.7,7.5,8.04
+2,14.78,7.49,7.42
+3,14.5,7.56,7.61
+4,14.63,7.2,7.22
+5,14.24,7.45,7.44

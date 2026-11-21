@@ -1,0 +1,26 @@
+# Manual tape readings, J's car, 2026-11-12, as reported by J in chat (17:05 UTC). Unit cm.
+# seam_to_bumper_mid: paper seam to front-bumper centre slit.
+# to_right_edge: bumper centre slit to the paper's RIGHT long edge (J: always the right edge). Start value 15.0.
+# note: J's words (L/R = J's drift label for trials 2-6; trial 1 label read as "right").
+# trial_num/pwm assigned in order; 20 readings, 20 firmware trials.
+trial_num,pwm,seam_to_bumper_mid,to_right_edge,note
+1,80,24.85,10.65,R
+2,130,30.62,15.62,heading turned right; body in left half
+3,110,28.40,15.72,L
+4,160,33.70,21.70,L
+5,160,34.10,20.50,L
+6,110,28.82,16.37,L
+7,130,30.88,16.50,
+8,80,25.20,16.37,
+9,110,28.62,16.84,
+10,80,25.60,15.00,
+11,160,34.00,21.38,
+12,130,31.22,16.35,
+13,130,31.43,16.83,
+14,160,33.70,23.00,
+15,80,25.32,12.70,
+16,110,28.83,16.10,
+17,110,28.70,16.00,
+18,160,33.50,24.50,
+19,80,25.62,15.38,
+20,130,30.50,18.41,

@@ -1,0 +1,12 @@
+car,trial,box_cm,firmware_folder,a_cm,b_cm,on_line_yes_no,time,battery,notes
+X,1,9.5,XueCar_v2_box95,12.4,4.0,no,16:35,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s010_t01
+X,2,9.5,XueCar_v2_box95,13.0,6.4,yes,16:36,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s010_t02
+X,3,9.5,XueCar_v2_box95,12.5,5.6,yes,16:38,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s010_t03
+X,4,9.5,XueCar_v2_box95,12.6,6.5,yes,16:39,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s010_t04
+X,5,9.5,XueCar_v2_box95,12.6,6.0,yes,16:40,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s010_t05
+X,1,18,XueCar_v2_box180,15.8,5.5,no,16:08,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s009_t01
+X,2,18,XueCar_v2_box180,16.0,8.3,no,16:10,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s009_t02
+X,3,18,XueCar_v2_box180,16.0,8.7,no,16:10,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s009_t03
+X,4,18,XueCar_v2_box180,16.0,9.5,no,16:11,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s009_t04
+X,5,18,XueCar_v2_box180,16.2,9.0,no,16:12,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s009_t05
+X,6,18,XueCar_v2_box180,16.0,9.5,no,16:13,fully charged 4x1.2V 1000mAh NiMH (not measured),flash s009_t06; EXTRA unplanned 6th run - see progress_log

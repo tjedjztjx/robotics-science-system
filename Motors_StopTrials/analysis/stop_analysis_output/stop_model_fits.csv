@@ -1,0 +1,9 @@
+wheel,model,n_fit_trials,n_test_trials,rms_fit_cps,rms_test_cps,test_coast_measured,test_coast_predicted,d_ms,S_cps2,tau_ms
+left,instantaneous,10,5,853.4,817.8,274.4,0.0,,,
+left,delay+slew,10,5,47.8,42.2,274.4,277.3,56.0,6770.3,
+left,first-order,10,5,256.3,238.8,274.4,326.9,,,204.9
+left,delay+first-order,10,5,168.7,125.1,274.4,321.7,88.6,,113.0
+right,instantaneous,10,5,866.7,787.2,248.0,0.0,,,
+right,delay+slew,10,5,55.5,52.5,248.0,245.1,53.0,8378.1,
+right,first-order,10,5,259.2,233.4,248.0,294.7,,,180.8
+right,delay+first-order,10,5,157.4,117.1,248.0,293.7,82.8,,97.4

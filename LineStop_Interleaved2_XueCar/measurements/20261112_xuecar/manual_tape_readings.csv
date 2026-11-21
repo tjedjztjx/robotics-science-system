@@ -1,0 +1,27 @@
+# Manual tape readings, Xue's car, 2026-11-12, as reported by J in chat (16:36 UTC).
+# seam_to_bumper_mid: paper seam to front-bumper centre slit, cm (J confirmed 16:38 UTC).
+# lateral_value: bumper centre slit to the paper's RIGHT long edge, cm (J corrected 17:05 UTC; an
+# earlier note here said L/R edge, which was wrong). lateral_side: J's drift-direction label, not the edge.
+# Start lateral value for this car not recorded; J's car start was 15 cm.
+# trial_num/pwm assigned by order: 19 readings matched to firmware trials 2..20 (trial 1 was run before
+# the capture started and is not in serial_raw.log). The fast/left pattern matches every PWM160 trial.
+trial_num,pwm,seam_to_bumper_mid,lateral_value,lateral_side
+2,130,28.75,10.62,R
+3,110,27.38,10.35,R
+4,160,33.00,18.05,L
+5,160,33.15,17.00,L
+6,110,27.45,9.62,R
+7,130,29.65,12.75,R
+8,80,24.30,13.2,R
+9,110,27.50,11.22,R
+10,80,24.71,10.68,R
+11,160,33.00,15.71,L
+12,130,29.50,10.00,R
+13,130,30.00,10.82,R
+14,160,33.30,16.66,L
+15,80,24.20,9.35,R
+16,110,27.11,11.5,R
+17,110,27.28,10.73,R
+18,160,33.20,16.4,L
+19,80,24.28,8.44,R
+20,130,29.90,11.70,R

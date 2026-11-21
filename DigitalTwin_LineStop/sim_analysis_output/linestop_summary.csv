@@ -1,0 +1,10 @@
+folder,trial_num,team,status,drive_pwm,thresholds,detect_channel,confirm_delay_ms,stop_timestamp_ms,after_stop_ms,left_pre_stop_speed_cps,left_coast_counts,left_coast_mm,left_first_cross_to_rest_mm,right_pre_stop_speed_cps,right_coast_counts,right_coast_mm,right_first_cross_to_rest_mm,mean_coast_mm,mean_first_cross_to_rest_mm,tape_overshoot_mm
+20261022_155638_baseline,1,HutongRacers,COMPLETE,80,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,3030,1990,335.0,0,0.0,0.8,335.0,0,0.0,0.8,0.0,0.8,
+20261022_155638_baseline,2,HutongRacers,COMPLETE,80,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,8540,1990,335.0,0,0.0,0.8,335.0,0,0.0,0.8,0.0,0.8,
+20261022_155638_baseline,3,HutongRacers,COMPLETE,80,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,14050,1990,335.0,0,0.0,0.8,335.0,0,0.0,0.8,0.0,0.8,
+20261022_155638_baseline,4,HutongRacers,COMPLETE,120,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,18900,1990,510.0,0,0.0,1.7,510.0,0,0.0,1.7,0.0,1.7,
+20261022_155638_baseline,5,HutongRacers,COMPLETE,120,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,23750,1990,510.0,0,0.0,1.7,510.0,0,0.0,1.7,0.0,1.7,
+20261022_155638_baseline,6,HutongRacers,COMPLETE,120,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,28600,1990,510.0,0,0.0,1.7,510.0,0,0.0,1.7,0.0,1.7,
+20261022_155638_baseline,7,HutongRacers,COMPLETE,160,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,33110,1990,675.0,0,0.0,2.0,675.0,0,0.0,2.0,0.0,2.0,
+20261022_155638_baseline,8,HutongRacers,COMPLETE,160,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,37620,1990,675.0,0,0.0,2.0,675.0,0,0.0,2.0,0.0,2.0,
+20261022_155638_baseline,9,HutongRacers,COMPLETE,160,thr_dn2=1750;thr_dn3=1408;thr_dn4=1893,DN3,10,42130,1990,675.0,0,0.0,2.0,675.0,0,0.0,2.0,0.0,2.0,

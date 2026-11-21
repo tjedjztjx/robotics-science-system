@@ -1,0 +1,10 @@
+# J's car, closed loop v2 (lead 35), 9.5 cm box, 2026-11-17. J in chat 16:39 UTC, edited 16:40 UTC (5 readings;
+# reading 4 b corrected 2 -> 2.15). Received after the twin predictions were locked (16:35 UTC). Unit cm.
+# a: entry tape outer edge -> bumper centre slit (target 12.0). b: bumper centre slit -> box inner side on the car's LEFT (target 4.75).
+# Flash session not yet dumped (match to trials after dump).
+reading,a_cm,b_cm
+1,12.8,2.55
+2,12.3,1.45
+3,12.9,2.25
+4,12.51,2.15
+5,12.71,2.65

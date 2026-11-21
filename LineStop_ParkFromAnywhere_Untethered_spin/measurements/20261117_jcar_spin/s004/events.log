@@ -1,0 +1,13 @@
+#CONFIG,0,LineStop_park_after_line_v1,team=HutongRacers,mode=TRIAL,update_ms=10,baseline_ms=1000,drive_timeout_ms=4000,after_stop_ms=2000,drive_pwm=0,confirm_samples=2,slow_pwm=60,target_past_line_mm=130.2,coast_lead_mm=21.5,slow_timeout_ms=3000,thr_dn2=1750,thr_dn3=1408,thr_dn4=1893
+#CMD,0,BOOT_STOP,158,158,0,0,1
+#READY,place_robot_before_line_then_press_button_once
+#TRIAL_BEGIN,1,137322
+#TRIAL_CONFIG,1,LineStop_park_after_line_v1,team=HutongRacers,mode=TRIAL,update_ms=10,baseline_ms=1000,drive_timeout_ms=4000,after_stop_ms=2000,drive_pwm=120,confirm_samples=2,slow_pwm=60,target_past_line_mm=130.2,coast_lead_mm=21.5,slow_timeout_ms=3000,thr_dn2=1750,thr_dn3=1408,thr_dn4=1893
+#CMD,1,BASELINE,137352,137353,0,0,1
+#CMD,1,DRIVE,138357,138357,120,120,1
+#CMD,1,LINE_SLOW,138368,138368,60,60,1
+#LINE_DETECTED,1,138368,DN2,0,7,first_cross_sample=101,first_cross_ts=138358,confirm_sample=102
+#CMD,1,PARK_STOP,139021,139021,0,0,1
+#PARK_STOP,1,139021,REACHED,363,415,travelled_mm=109.1
+#CMD,1,FINAL_STOP,141035,141035,0,0,1
+#TRIAL_END,1,COMPLETE

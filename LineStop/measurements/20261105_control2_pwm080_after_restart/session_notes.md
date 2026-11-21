@@ -1,0 +1,1 @@
+J's robot, PWM 80 after power-off, USB out, 5 s, power on, USB in. About 1018/955 L/R, DN2 first. Earlier today about 909/1009. J confirmed this is J's robot and wheels look normal; USB slack. Left-faster state persisted across the restart; cause not established.

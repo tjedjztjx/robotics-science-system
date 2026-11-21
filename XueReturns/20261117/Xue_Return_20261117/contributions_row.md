@@ -1,0 +1,1 @@
+| 2026-11-17 | Xue | Ran parking blocks alone (cars: X only, J car would not connect over USB; boxes: 14 cm and 9.5 cm; open/closed: open 14 cm, closed 14 cm and 9.5 cm; 16 measured trials), measured sensor spacing, dumped and returned data | Xue_Return_20261117.zip |

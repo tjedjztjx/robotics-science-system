@@ -1,0 +1,16 @@
+set,model,n,mae_post_cps,mae_notebook_cps,coast_err_pct_mean,coast_abs_err_pct
+"air fit (80,160)",delay + lag,20,146.3,73.6,24.9,28.2
+"air fit (80,160)",delay + slew,20,67.5,36.7,-0.8,9.5
+"air fit (80,160)",first-order lag,20,233.9,124.9,27.8,30.0
+"air fit (80,160)",instantaneous,20,591.9,252.2,-100.0,100.0
+"air fit (80,160)",slew,20,113.8,55.7,-14.4,19.1
+air held back,delay + lag,40,128.9,67.8,28.4,29.6
+air held back,delay + slew,40,51.8,31.8,-2.3,6.5
+air held back,first-order lag,40,220.6,120.2,31.3,32.0
+air held back,instantaneous,40,544.3,234.7,-100.0,100.0
+air held back,slew,40,98.4,51.1,-17.7,18.5
+floor held back,delay + lag,60,127.3,78.6,17.0,22.2
+floor held back,delay + slew,60,85.2,57.1,-11.6,11.6
+floor held back,first-order lag,60,217.9,130.5,19.7,23.4
+floor held back,instantaneous,60,567.1,257.3,-100.0,100.0
+floor held back,slew,60,135.8,78.1,-25.8,25.8

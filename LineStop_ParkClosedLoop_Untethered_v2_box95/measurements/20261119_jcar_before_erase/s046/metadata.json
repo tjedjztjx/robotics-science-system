@@ -1,0 +1,33 @@
+{
+  "source": "on-robot flash log (untethered)",
+  "dumped_utc": "2026-11-19T16:27:20.234373+00:00",
+  "port": "COM3",
+  "session": 46,
+  "files": [
+    "s046_t00.log"
+  ],
+  "trial_status": {},
+  "complete_trials": 0,
+  "row_count": 0,
+  "rejected_line_count": 0,
+  "battery_voltage": "not measured",
+  "timestamp_semantics": "encoder-read completion time; approximate snapshot time",
+  "firmware_sha256": {
+    "Controller.cpp": "2b24b12836e370dc3a78e423c943a9e2b75e2aff78c901d1e5bff4d0d1872ffe",
+    "Controller.h": "d48dc92da6990df6c97553cd93c5e4c09a432c2449f63dfd8a842f30e628fa9d",
+    "FlashLog.cpp": "c13fa726c6915036ec0db9d5a152190ad7e3d9c89c0b8bdac2117f3810db70f9",
+    "FlashLog.h": "4771951d9dc5265e16a04188bf3cc0c4b32a86d201976725401c4a8a4122fab5",
+    "i2c_datatypes.h": "49f7637709ce30442944165a2ff13c64476e57d454fdd9b53165acccf549e9ec",
+    "LineStop_ParkClosedLoop_Untethered_v2_box95.ino": "897abc9a7fca803b33b3425b96d34bb87bd33597a57d372d080aeb495c42ece6",
+    "OdometryModel.cpp": "db8d78f7c44f59232f3adba846196d1600e5c5afbd2e7af174df7936622a0e00",
+    "OdometryModel.h": "04a06fc2f1e881730e04a1ab3ec8904f58a8a6810414c3721a2655329392c327",
+    "Robot.cpp": "4929ce56961e98af06516d4dc5dfde1f24ad7885227c8821d4af62ade4ca0137",
+    "Robot.h": "7fd2a4d0b5289842d2631d28fa56976bb55876ef87467babe815610691e7be65",
+    "RobotIMU.cpp": "65356226b8f575a174c562b1784d3e5ecd55fad928b1c6bd2fc5f2e6c0769824",
+    "RobotIMU.h": "ad133ac31c9525bb33a7b7338b369f77eab9195b6dc961960853fbc522cb7cfb",
+    "RobotWifiAP.cpp": "828f5afa707c9838392a8c43aaff7c017f9e8704a55aa5521ff9d71adf218991",
+    "RobotWifiAP.h": "256ee9f45b0152ac426140a34a1bd18bbc6cffe98e447f94fbc95f30614038de",
+    "TaskTimer.cpp": "5214c34007db47006e26bd58d88ab0ef54f9dc6cd1ff27e4d660a79a64847888",
+    "TaskTimer.h": "22593f52e25e148b0dd702c92a25807f2f78b11af7c7be4c3c0366b9d57f7fbf"
+  }
+}

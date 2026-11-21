@@ -1,0 +1,1 @@
+2026-11-19 16:27 UTC: full dump before J erases the flash (free 151 KB < 200 KB refuse limit, button did nothing). 54 files s035-s052, all size_match True; no trials after s048. After this J erases by button hold.

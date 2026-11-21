@@ -1,0 +1,8 @@
+# Manual readings, J's car, LineStop_Brake run b, 2026-11-12 (J in chat 17:31 UTC). Unit cm.
+# seam_to_bumper_mid: paper seam to bumper centre slit (overshoot = reading*10 - 207.3 mm).
+# to_right_edge: bumper centre slit to the right long edge (start 15 cm).
+trial_num,brake_ms,seam_to_bumper_mid,to_right_edge,note
+1,0,29.82,12.5,
+2,60,29.25,12.12,
+3,30,29.50,6.70,
+4,90,29.50,12.74,

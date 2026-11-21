@@ -1,0 +1,17 @@
+# J in chat 16:16 UTC 2026-11-19, flash session s048 trials 1-14 (14 runs, plan said 10). Unit cm. b = left inner side.
+# J: the first runs (1-5) started shifted to the RIGHT of the edge midpoint (sideways only); 6-14 placed correctly. Noted before analysis.
+trial,d0_mm,a_cm,b_cm,on_line_yes_no,time,battery,notes
+1,200,12.65,2.15,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),start shifted right (sideways)
+2,200,12.12,0.3,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),start shifted right (sideways)
+3,200,12.79,3.08,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),start shifted right (sideways)
+4,200,12.39,3.6,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),start shifted right (sideways)
+5,200,12.79,2.18,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),start shifted right (sideways)
+6,200,12.71,3.6,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+7,200,12.39,1.3,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+8,200,12.45,1.63,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+9,200,12.7,2.2,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+10,200,12.55,2.64,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+11,200,12.6,3.55,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+12,200,12.21,3.8,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+13,200,12.55,2.05,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),
+14,200,12.55,2.4,yes,,fully charged 4x1.2V 1000mAh NiMH (not measured),

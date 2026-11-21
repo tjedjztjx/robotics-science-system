@@ -1,0 +1,8 @@
+# J in chat 16:39 UTC 2026-11-19. Unit cm. Part A: two runs (flash after erase), each reading taken 5 times with the
+# ruler re-aligned. Part B: car placed 5 times at the 200 mm start, distance measured each time (no run).
+part,run,quantity,r1,r2,r3,r4,r5
+A,1,a,12.71,12.79,12.78,12.75,12.79
+A,1,b,2.8,2.75,2.79,2.84,2.88
+A,2,a,12.59,12.62,12.51,12.55,12.57
+A,2,b,2.59,2.54,2.61,2.65,2.67
+B,-,d0,20.25,20.2,20.3,20.21,20.2
