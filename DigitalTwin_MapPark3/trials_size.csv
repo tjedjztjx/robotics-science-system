@@ -1,0 +1,4 @@
+box_cm,d_mm,angle_deg,lateral_mm,note,edge
+9.5,200,0,0,A-like 9.5 square,bottom
+14,200,0,0,A-like 14 square,right
+18,200,0,0,A-like 18 square,bottom

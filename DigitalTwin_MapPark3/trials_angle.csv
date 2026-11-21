@@ -1,0 +1,11 @@
+box_cm,d_mm,angle_deg,lateral_mm,note,edge
+14,200,0,-0.0,angle 0 contact at edge midline,right
+14,200,15,-53.6,angle 15 contact at edge midline,right
+14,200,30,-115.5,angle 30 contact at edge midline,right
+14,200,-15,53.6,angle -15 contact at edge midline,right
+14,200,-30,115.5,angle -30 contact at edge midline,right
+18,200,0,-0.0,angle 0 contact at edge midline,bottom
+18,200,15,-53.6,angle 15 contact at edge midline,bottom
+18,200,30,-115.5,angle 30 contact at edge midline,bottom
+18,200,-15,53.6,angle -15 contact at edge midline,bottom
+18,200,-30,115.5,angle -30 contact at edge midline,bottom
