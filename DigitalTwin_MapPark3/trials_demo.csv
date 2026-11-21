@@ -1,6 +1,7 @@
-box_cm,d_mm,angle_deg,lateral_mm,note
-# live demo starts (inside the twin's success window)
-14,250,10,-44.1,demo 14 nose left 10
-14,200,-10,35.3,demo 14 nose right 10
-18,300,0,15,demo 18 square
-18,200,15,-53.6,demo 18 nose left 15
+box_cm,d_mm,angle_deg,lateral_mm,note,edge
+# live demo starts (inside the twin's success window). edge = side of the box the car enters from, as seen in J's photo of the field
+# d = bumper to the outer tape edge along the box normal (mm); angle CCW from the normal (+ = nose to the car's left); lateral + = car's left
+14,250,10,-44.1,demo 14 from the right side nose left 10,right
+14,200,-10,35.3,demo 14 from the right side nose right 10,right
+18,250,0,15,demo 18 from the bottom square,bottom
+18,200,15,-53.6,demo 18 from the bottom nose left 15,bottom

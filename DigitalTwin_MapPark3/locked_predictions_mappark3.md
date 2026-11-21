@@ -17,3 +17,10 @@ Start rule for the demo: car 15-35 cm before the entry tape, nose within +-10 de
 Expected failure to report honestly: from 11-21 blocks C/E the car tends to park ~0.5 cm SHORTER in a than the twin after
 an angled start, so P2 may fail on the short side. A start outside the window (nose one way, contact on the other side,
 > 20 deg) is predicted to miss the box in the twin; if shown live, the twin and the car should both fail.
+
+## Addendum (2026-11-21 19:10 UTC, after locking, before any 11-26 run)
+The twin's field was changed from two square boxes to the real lab field (3 boxes, 18 cm and 9.5 cm rotated, from
+notes/field_map_20261117.md), and a display bug was fixed (the field image was drawn upside down; sensing was not
+affected). Motor set and controller unchanged. Re-run of `trials_demo.csv` on the real field: 14 box a 14.3 / 14.8,
+b 7.6 / 7.8; 18 box a 16.2 / 16.3, b 9.8 / 9.7; all inside. These are within the locked +-0.5 cm of P2/P3, so the
+predictions above stand unchanged.

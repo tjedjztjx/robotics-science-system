@@ -7,9 +7,9 @@ final int WINDOW_WIDTH = 1000;
 /** @brief Initial application-window height in screen pixels. */
 final int WINDOW_HEIGHT = 800;
 /** @brief Surface image (make_surface.py, 1 px = 1 mm) is centred on the world origin. */
-final float SURFACE_OFFSET_X_MM = 0.0;
+final float SURFACE_OFFSET_X_MM = -420.0;  // real field image centre (make_surface.py)
 /** @brief Initial surface-image y offset from the world origin, in mm. */
-final float SURFACE_OFFSET_Y_MM = 0.0;
+final float SURFACE_OFFSET_Y_MM = 445.5;
 
 /** @brief MapPark3 batch settings (run_config.txt overrides, one "key=value" per line):
  *   motor_set=mappark_v1   variant=3b (2 = MapPark2, 3 = MapPark3, 3b = MapPark3b)   trials=<file in sketch folder>
@@ -53,6 +53,8 @@ void setup() {
   }
   simulator = new Simulator(this, SURFACE_OFFSET_X_MM, SURFACE_OFFSET_Y_MM);
   configureMotors(simulator.robot.motors);
+  // start with the whole lab field in view (+/- to zoom, arrows to pan, T to follow the robot)
+  simulator.viewCentreX = SURFACE_OFFSET_X_MM; simulator.viewCentreY = SURFACE_OFFSET_Y_MM - 150; simulator.zoom = 0.6;
 
 }
 

@@ -56,3 +56,8 @@ for fitting, but they were seen, so E is not a clean held-out test. The clean te
 4. **Open difference (not explained):** after an arbitrary start the real car parks ~0.5 cm shorter in a than after a square
    start (14 box 14.1 vs 14.6; 18 box 15.8 vs 16.3). The twin does not show this (14.4 vs 14.3). The real box length
    estimate is also shorter after angled entries (18 box 182.5 mm in C vs 186.0 in A), which explains only ~2 mm of it.
+
+Note (2026-11-21 19:10 UTC): all runs in `sim_measurements/20261121_17*` used the earlier field with two square boxes
+side by side. The twin now uses the real lab field (`make_surface.py`); start poses are given in the box frame, with an
+optional 6th trial column `edge` (bottom / left / right / top as in J's photo). A display bug (field drawn upside down,
+inherited from the course template's draw code) was fixed in `Simulator.pde`; sensing was always correct.

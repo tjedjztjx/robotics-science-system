@@ -5,7 +5,8 @@
  * Same constants, same 10 ms update, same 2-sample confirmation, same encoder heading hold and in-place turns.
  * The only things the twin adds: the trial list (start poses, TRIALS_FILE) and the true end pose, written to
  * sim_mappark_trials.csv with the hand-reading quantities a, b (cm) and "inside / on tape".
- * World frame (surface.png from make_surface.py): car drives towards +X, entry edge = box's -X side, car's left = +Y.
+ * Box frame (used for start poses, a and b): car drives towards +X, entry edge = box's -X side, car's left = +Y;
+ * selectBox() places it on the real field (surface.png from make_surface.py).
  * Hand-reading definitions as the lab sheets: a = entry tape OUTER edge -> front bumper (along X);
  * b = box LEFT inner edge -> bumper centre (across); targets a = 25 + L/2 + 47.5 mm, b = W/2.
  */
@@ -68,7 +69,30 @@ class Controller_c {
   // trial list
   ArrayList<float[]> trialList = new ArrayList<float[]>();   // {box_cm, d_mm, angle_deg, lateral_mm}
   ArrayList<String> trialNotes = new ArrayList<String>();
-  float boxInner = 141, boxCx = 0, boxCy = -350;
+  float boxInner = 141, boxCx = 0, boxCy = -350, boxPhi = 0;   // boxPhi = direction the car drives in (world)
+  ArrayList<String> trialEdge = new ArrayList<String>();
+  String lastResult = "";
+
+  // Box positions = the 6-sheet lab field (notes/field_map_20261117.md, same field on 11-21; make_surface.py).
+  // World frame: X to the right in J's photo, Y up, origin = bottom-right field corner (X = -x_map).
+  // edge = which side of the box the car enters from, seen in J's photo: bottom (default), left, right, top.
+  // (Runs made before 2026-11-21 19:00 UTC used two square boxes side by side instead; see analysis/fit_mappark_v1.md.)
+  void selectBox(float boxCm, String edge) {
+    float rot;
+    if (boxCm >= 16)      { boxInner = 184.6; boxCx = -200.0; boxCy = 438.0; rot = 23.4; }
+    else if (boxCm >= 12) { boxInner = 141.0; boxCx = -640.0; boxCy = 156.0; rot = 0.0; }
+    else                  { boxInner = 95.5;  boxCx = -651.2; boxCy = 737.1; rot = 30.7; }
+    float e = 90;                                    // bottom edge: car drives up the photo (box +v)
+    if (edge.equals("left")) e = 0;                  // from the left side: car drives to the right (box +u)
+    else if (edge.equals("right")) e = 180;
+    else if (edge.equals("top")) e = 270;
+    boxPhi = radians(rot + e);
+  }
+  // world pose -> box frame (car drives +X, entry edge on -X, left = +Y)
+  float[] toBox(float x, float y, float th) {
+    float dx = x - boxCx, dy = y - boxCy, c = cos(boxPhi), s = sin(boxPhi);
+    return new float[] {c * dx + s * dy, -s * dx + c * dy, th - boxPhi};
+  }
   String runFolder = "";
   PrintWriter rows, events, trials;
   TaskTimer_c update_timer = new TaskTimer_c(UPDATE_INTERVAL_MS);
@@ -101,7 +125,7 @@ class Controller_c {
   void toPhase(int p, long now) { phase = p; phaseStart = now; }
 
   void loadTrials() {
-    trialList.clear(); trialNotes.clear();
+    trialList.clear(); trialNotes.clear(); trialEdge.clear();
     String[] lines = loadStrings(TRIALS_FILE);
     if (lines == null) { println("Missing " + TRIALS_FILE); return; }
     for (String line : lines) {
@@ -111,6 +135,7 @@ class Controller_c {
       if (p.length < 4) continue;
       trialList.add(new float[] {float(trim(p[0])), float(trim(p[1])), float(trim(p[2])), float(trim(p[3]))});
       trialNotes.add(p.length > 4 ? trim(p[4]) : "");
+      trialEdge.add(p.length > 5 ? trim(p[5]).toLowerCase() : "bottom");
     }
   }
 
@@ -421,14 +446,15 @@ class Controller_c {
   void startTrial(Robot_c robot, long now) {
     trialNum++; sampleNum = 0; timedOut = false;
     float[] t = trialList.get(trialNum - 1);
-    boxInner = t[0] >= 16 ? 184.6 : 141.0;
-    boxCx = 0; boxCy = t[0] >= 16 ? 350 : -350;
-    // start pose: bumper centre d mm before the entry tape outer edge, measured along the box normal (+X);
-    // heading angle_deg CCW from +X (+ = nose to the car's left); lateral offset of the bumper centre (+ = +Y).
-    float th = radians(t[2]);
-    float outerX = boxCx - boxInner / 2.0 - TAPE_WIDTH_MM;
-    float bx = outerX - t[1], by = boxCy + t[3];
-    float x = bx - BUMPER_FROM_CENTRE_MM * cos(th), y = by - BUMPER_FROM_CENTRE_MM * sin(th);
+    selectBox(t[0], trialEdge.get(trialNum - 1));
+    // start pose in the BOX frame (car drives +X towards the entry edge, entry edge = -X side, car's left = +Y):
+    // bumper centre d mm before the entry tape outer edge, measured along the box normal;
+    // heading angle_deg CCW from the normal (+ = nose to the car's left); lateral offset of the bumper centre (+ = left).
+    float thL = radians(t[2]);
+    float outerX = -boxInner / 2.0 - TAPE_WIDTH_MM;
+    float bxL = outerX - t[1], byL = t[3];
+    float xL = bxL - BUMPER_FROM_CENTRE_MM * cos(thL), yL = byL - BUMPER_FROM_CENTRE_MM * sin(thL);
+    float x = boxCx + cos(boxPhi) * xL - sin(boxPhi) * yL, y = boxCy + sin(boxPhi) * xL + cos(boxPhi) * yL, th = thL + boxPhi;
     robot.resetForRun(x, y, th, 0, 0);
     robot.getSurfaceSensors();
     logEvent("#TRIAL_BEGIN," + trialNum + "," + now);
@@ -455,19 +481,23 @@ class Controller_c {
 
   void writeTrialSummary(Robot_c robot) {
     RobotPose_c p = robot.odometry.pose;
-    float bx = p.x + BUMPER_FROM_CENTRE_MM * cos(p.theta), by = p.y + BUMPER_FROM_CENTRE_MM * sin(p.theta);
-    float outerX = boxCx - boxInner / 2.0 - TAPE_WIDTH_MM;
+    float[] q = toBox(p.x, p.y, p.theta);          // q = car pose in the box frame
+    float bx = q[0] + BUMPER_FROM_CENTRE_MM * cos(q[2]), by = q[1] + BUMPER_FROM_CENTRE_MM * sin(q[2]);
+    float outerX = -boxInner / 2.0 - TAPE_WIDTH_MM;
     float a = bx - outerX;
-    float b = (boxCy + boxInner / 2.0) - by;
+    float b = boxInner / 2.0 - by;
     float h = boxInner / 2.0;
     // car = 95 mm circle about the axle centre; "inside" = fully inside the inner square (no tape touched)
-    boolean inside = p.x - 47.5 >= boxCx - h && p.x + 47.5 <= boxCx + h && p.y - 47.5 >= boxCy - h && p.y + 47.5 <= boxCy + h;
+    boolean inside = q[0] - 47.5 >= -h && q[0] + 47.5 <= h && q[1] - 47.5 >= -h && q[1] + 47.5 <= h;
     float[] t = trialList.get(trialNum - 1);
     trials.println(trialNum + "," + VARIANT + "," + nf(t[0], 0, 1) + "," + nf(t[1], 0, 1) + "," + nf(t[2], 0, 1) + "," + nf(t[3], 0, 1) + ","
       + (timedOut ? "TIMEOUT" : "COMPLETE") + "," + nf(a / 10.0, 0, 2) + "," + nf(b / 10.0, 0, 2) + ","
-      + nf(degrees(atan2(sin(p.theta), cos(p.theta))), 0, 2) + "," + (inside ? "yes" : "no") + ","
-      + nf((p.x - boxCx), 0, 1) + "," + nf((p.y - boxCy), 0, 1) + "," + nf(alignDeg, 0, 2) + "," + nf(boxLMm, 0, 1) + "," + trialNotes.get(trialNum - 1));
+      + nf(degrees(atan2(sin(q[2]), cos(q[2]))), 0, 2) + "," + (inside ? "yes" : "no") + ","
+      + nf(q[0], 0, 1) + "," + nf(q[1], 0, 1) + "," + nf(alignDeg, 0, 2) + "," + nf(boxLMm, 0, 1) + "," + trialNotes.get(trialNum - 1));
     rows.flush(); events.flush(); trials.flush();
+    lastResult = "Trial " + trialNum + " (" + nf(t[0], 0, 1) + " cm box): " + (timedOut ? "TIMEOUT  " : "") + "a = " + nf(a / 10.0, 0, 1)
+      + " cm, b = " + nf(b / 10.0, 0, 1) + " cm, heading " + nf(degrees(atan2(sin(q[2]), cos(q[2]))), 0, 1) + " deg, " + (inside ? "INSIDE" : "NOT inside");
+    println(lastResult);
   }
 
   void openFiles() {

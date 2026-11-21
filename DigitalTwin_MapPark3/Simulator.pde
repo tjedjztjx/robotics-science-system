@@ -234,7 +234,13 @@ class Simulator {
       - surfaceImage.width / 2.0;
     float worldY = surfaceOffsetY + surfaceImage.height / 2.0
       - (surfaceCacheY + surfaceCacheHeight / 2.0);
-    image(surfaceViewportCache, worldX, worldY);
+    // The view is drawn with scale(zoom, -zoom) (world +Y up), so the image must be flipped back, otherwise the
+    // field appears mirrored top-to-bottom while the robot and sensors use the correct orientation (fixed 2026-11-21).
+    pushMatrix();
+    translate(worldX, worldY);
+    scale(1, -1);
+    image(surfaceViewportCache, 0, 0);
+    popMatrix();
   }
 
   void drawGhost() {
@@ -291,7 +297,7 @@ class Simulator {
     rectMode(CORNER);
     noStroke();
     fill(255, 255, 255, 205);
-    rect(margin - 6, margin - 6, contentWidth + 12, lineHeight * 4 + 12, 5);
+    rect(margin - 6, margin - 6, contentWidth + 12, lineHeight * 5 + 12, 5);
     fill(30);
     textSize(max(12, 13 * uiScale()));
     text("Robot pose: " + nf(robot.odometry.pose.x, 0, 1) + ", "
@@ -302,6 +308,7 @@ class Simulator {
       margin, margin + lineHeight * 2, contentWidth, lineHeight);
     text(tcpStatus, margin, margin + lineHeight * 3, contentWidth, lineHeight);
     text(liveStatus(), margin, margin + lineHeight * 4, contentWidth, lineHeight);
+    text(controller.lastResult, margin, margin + lineHeight * 5, contentWidth, lineHeight);
     popStyle();
   }
 
