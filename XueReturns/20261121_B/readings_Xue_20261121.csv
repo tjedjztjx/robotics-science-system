@@ -1,0 +1,14 @@
+block,firmware,car,run,box_cm,entry_edge,start_note,a_cm,b_cm,inside_yes_no,on_tape_yes_no,measured_by,a2_cm_other_person,b2_cm_other_person,time,notes
+B,MapPark2_XueCar,X,1,14,lower,20.1 cm,14.6,6.3,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,2,14,lower,20.4 cm,15.0,6.6,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,3,14,lower,20.0 cm,14.5,6.2,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,4,14,lower,20.7 cm,14.7,6.3,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,5,14,lower,20.1 cm,14.6,6.3,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,6,18,lower,20.2 cm,17.2,8.6,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,7,18,lower,20.0 cm,16.6,8.7,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,8,18,lower,20.3 cm,16.6,8.7,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,9,18,lower,20.0 cm,16.7,8.8,yes,no,Xue,,,,
+B,MapPark2_XueCar,X,10,18,lower,20.2 cm,14.3,8.6,yes,no,Xue,,,,Block observation: slight rightward drift when reversing is recurrent.
+D,MapPark2_XueCar,X,4,9.5,,20.3 cm,12.3,4.0,,yes,Xue,,,,Left wheel slightly on tape
+D,MapPark2_XueCar,X,5,9.5,,25.2 cm,12.4,4.2,,yes,Xue,,,,"Left wheel slightly on tape, less than D4"
+D,MapPark2_XueCar,X,6,9.5,,24.7 cm,12.5,4.7,,no,Xue,,,,

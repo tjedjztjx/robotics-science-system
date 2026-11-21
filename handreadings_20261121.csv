@@ -1,0 +1,35 @@
+block,run,box,a_cm,b_cm,inside,on_tape
+A,1,14,14.7,7.1,yes,no
+A,2,14,14.6,7.6,yes,no
+A,3,14,14.5,7.4,yes,no
+A,4,14,14.4,7.5,yes,no
+A,5,14,14.8,7.6,yes,no
+A,6,18,16.7,9.8,yes,no
+A,7,18,15.9,9.5,yes,no
+A,8,18,16.5,9.6,yes,no
+A,9,18,15.9,9.7,yes,no
+A,10,18,16.7,9.6,yes,no
+A,11,9.5,12.2,5.8,no,yes_right_top
+A,12,9.5,13.2,,no,yes_right_top  # b 8.6 measured to LEFT OUTER edge by mistake - invalid
+A,13,9.5,12.7,,no,yes_right_top  # b 8.2 measured to LEFT OUTER edge by mistake - invalid
+A,14,9.5,12.5,5.7,no,yes_right_top
+A,15,9.5,12.4,6.1,no,yes_right_top
+C,1,14,14.2,5.5,yes,no,"35cm, enters left of edge midline, right ~20deg"
+C,2,14,14.0,7.8,yes,no,"35cm, enters right, left ~20deg"
+C,3,14,14.0,7.4,yes,no,"15cm, middle, left ~15deg"
+C,4,14,,,no,,"20cm, drove along box edge, did not stop, fell off table (no edge found? A_DRIVE has only 4 s timeout)"
+C,5,14,14.3,10.0,yes(J recollection),no(J recollection; b=10 likely misread - encoder side stop on target -24.7 vs -25.2 mm; no video),"20cm, enters left, right ~10deg (b=10 > 9.5 -> right side likely over tape?)"
+C,6,14,13.9,7.5,yes,no,"20cm, enters right, left ~25deg"
+C,7,18,15.7,10.2,yes,no,"15cm, left, right ~5deg"
+C,8,18,15.5,9.7,yes,no,"15cm, right, left ~30deg"
+C,9,18,15.8,10.3,yes,no,"31cm, right, left ~15deg"
+C,10,18,15.7,10.1,yes,no,"21cm, right, left ~20deg"
+C,11,18,16.1,10.1,yes,no,"17cm, left, right ~30deg"
+E,1,14,14.5,7.1,yes,no,"MapPark3b; 15cm, left, right ~5deg"
+E,2,14,14.2,7.4,yes,no,"MapPark3b; 17cm, left, right ~10deg"
+E,3,14,13.9,7.3,yes,no,"MapPark3b; 20cm, right, left ~30deg"
+E,4,14,13.9,7.5,yes,no,"MapPark3b; 24cm, right, left ~10deg"
+E,5,14,14.3,6.9,yes,no,"MapPark3b; 32cm, left, right ~25deg"
+E,6,18,16.1,10.3,yes,no,"MapPark3b; right, right ~5deg"
+E,7,18,16.3,9.2,yes,no,"MapPark3b; left, right ~15deg"
+E,8,18,15.6,10.0,yes,no,"MapPark3b; right, left ~30deg"

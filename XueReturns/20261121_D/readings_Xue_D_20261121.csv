@@ -1,0 +1,7 @@
+block,firmware,car,run,box_cm,start_note,a_cm,b_cm,inside_yes_no,on_tape_yes_no,measured_by,time,notes
+D,MapPark3_XueCar,X,1,14,35.3 cm; 15 deg left,15.0,6.0,unknown,unknown,Xue,,
+D,MapPark3_XueCar,X,2,14,36 cm; 30 deg right,14.5,5.0,unknown,unknown,Xue,,
+D,MapPark3_XueCar,X,3,14,36.8 cm; 15 deg right,14.8,6.5,unknown,unknown,Xue,,
+D,MapPark3_XueCar,X,4,18,24.6 cm; 10 deg right,17.2,8.2,unknown,unknown,Xue,,
+D,MapPark3_XueCar,X,5,18,23.3 cm; 5 deg left,17.0,8.3,unknown,unknown,Xue,,
+D,MapPark3_XueCar,X,6,18,26 cm; 0 deg,17.2,8.3,unknown,unknown,Xue,,

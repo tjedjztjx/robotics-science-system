@@ -35,7 +35,8 @@ sketches (the course digital twin, modified).
 
 Other folders:
 - `exports/` – data packs sent to Xue (firmware + instructions) and Xue's sensor data (`xue_sensor_data_only/`).
-- `XueReturns/`, `Xue_*_20261121.zip` – Xue's returned runs on her own car (zip = exactly what she sent).
+- `XueReturns/` – Xue's returned runs on her own car, as she sent them; `Xue_*_20261121.zip` – packs sent to Xue on 11-21.
+- `media/` – run videos.
 - `printable_materials/` – test sheets and the field drawing used on the floor.
 - `readings_J_20261121.csv` and `*_manual_readings.csv` files – hand measurements (tape measure) taken after each run.
 
@@ -73,7 +74,7 @@ in the main `.pde` file (every older set is kept in `configureMotors`).
 
 Done: motor stop model, stop-at-line, park after the line (open vs closed loop), edge angle, box-size measurement,
 centring along and across the box (MapPark2: 14 and 18 cm boxes 5/5 inside), first arbitrary-start runs (MapPark3).
-Twin of MapPark2/3/3b with predictions locked for the 2026-11-26 demo (`DigitalTwin_MapPark3`). Today's later lab blocks (E, Xue's D) are still being added.
+Twin of MapPark2/3/3b with predictions locked for the 2026-11-26 demo (`DigitalTwin_MapPark3`). All 11-21 blocks are in: A, C (`LineStop_MapPark2/3_Untethered/measurements/20261121_jcar_*`), E (`LineStop_MapPark3b_Untethered/measurements/20261121_jcar_E`), Xue's B and D on her car (`XueReturns/20261121_B`, `_D`), hand readings `handreadings_20261121.csv`, videos `media/20261121/`.
 
 Note on untethered logs: `dump_flash.py` only accepts state names made of capital letters, so rows from states with digits (e.g. `TURN1`, `TURN2`) land in `non_csv_messages.log`; `DigitalTwin_MapPark3/analysis/coast_stats.py` merges them back.
 

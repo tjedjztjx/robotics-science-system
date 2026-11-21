@@ -1,0 +1,16 @@
+{
+  "source": "on-robot flash log (untethered)",
+  "dumped_utc": "2026-11-21T16:47:31.917498+00:00",
+  "port": "COM8",
+  "session": 31,
+  "files": [
+    "s031_t00.log"
+  ],
+  "trial_status": {},
+  "complete_trials": 0,
+  "row_count": 0,
+  "rejected_line_count": 0,
+  "battery_voltage": "not measured",
+  "timestamp_semantics": "encoder-read completion time; approximate snapshot time",
+  "firmware_sha256": {}
+}

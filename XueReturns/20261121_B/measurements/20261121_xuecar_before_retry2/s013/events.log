@@ -1,0 +1,13 @@
+#CONFIG,0,LineStop_park_closedloop_xue_v2_box140,steer_kp=0.200,steer_max_pwm=20,team=HutongRacers,mode=TRIAL,update_ms=10,baseline_ms=1000,drive_timeout_ms=4000,after_stop_ms=2000,drive_pwm=0,confirm_samples=2,slow_pwm=60,target_past_line_mm=130.5,coast_lead_mm=31.4,slow_timeout_ms=3000,thr_dn2=1981,thr_dn3=1418,thr_dn4=2054
+#CMD,0,BOOT_STOP,230,230,0,0,1
+#READY,place_robot_before_line_then_press_button_once
+#TRIAL_BEGIN,1,358503
+#TRIAL_CONFIG,1,LineStop_park_closedloop_xue_v2_box140,steer_kp=0.200,steer_max_pwm=20,team=HutongRacers,mode=TRIAL,update_ms=10,baseline_ms=1000,drive_timeout_ms=4000,after_stop_ms=2000,drive_pwm=120,confirm_samples=2,slow_pwm=60,target_past_line_mm=130.5,coast_lead_mm=31.4,slow_timeout_ms=3000,thr_dn2=1981,thr_dn3=1418,thr_dn4=2054
+#CMD,1,BASELINE,358590,358591,0,0,1
+#CMD,1,DRIVE,359594,359594,120,120,1
+#CMD,1,LINE_SLOW,360405,360405,60,60,1
+#LINE_DETECTED,1,360405,DN2,805,808,first_cross_sample=180,first_cross_ts=360395,confirm_sample=181
+#CMD,1,PARK_STOP,360758,360758,0,0,1
+#PARK_STOP,1,360758,REACHED,349,369,travelled_mm=100.7
+#CMD,1,FINAL_STOP,362771,362771,0,0,1
+#TRIAL_END,1,COMPLETE
