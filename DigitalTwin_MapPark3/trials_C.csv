@@ -1,0 +1,12 @@
+box_cm,d_mm,angle_deg,lateral_mm,note
+# start poses from the 11-21 hand notes (d = bumper to outer tape edge; hit point +-35 mm from the edge midline; angle CCW +)
+14,350,-20,162.4,C1
+14,350,20,-162.4,C2
+14,150,15,-40.2,C3
+14,200,-10,70.3,C5
+14,200,25,-128.3,C6
+18,150,-5,48.1,C7
+18,150,30,-121.6,C8
+18,310,15,-118.1,C9
+18,210,20,-111.4,C10
+18,170,-30,133.1,C11

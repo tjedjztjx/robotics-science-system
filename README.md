@@ -31,7 +31,7 @@ sketches (the course digital twin, modified).
 | Turns and navigation | `LineStop_ParkFromAnywhere_Untethered*` (spin calibration, goto) | `DigitalTwin_ParkNav` | `notes/field_map_20261117.md` |
 | Box size (mapping step 2) | `LineStop_BoxSize_Untethered` | — | `LineStop_MapPark_Untethered/PLAN_*.md` |
 | Measure + park along and across (steps 3-4) | `LineStop_MapPark_Untethered`, `LineStop_MapPark2_Untethered`, `..._XueCar_...` | — | `LineStop_MapPark2_Untethered/PLAN_20261121.md` |
-| Arbitrary start (align to the edge, then park) | `LineStop_MapPark3_Untethered`, `LineStop_MapPark3b_Untethered`, `..._XueCar_...` | in progress (for 2026-11-26) | `LAB_20261121_zh.md`, `LineStop_MapPark3_Untethered/PLAN_20261121.md` |
+| Arbitrary start (align to the edge, then park) | `LineStop_MapPark3_Untethered`, `LineStop_MapPark3b_Untethered`, `..._XueCar_...` | `DigitalTwin_MapPark3` (VARIANT 2 / 3 / 3b) | `DigitalTwin_MapPark3/analysis/fit_mappark_v1.md`, `DigitalTwin_MapPark3/locked_predictions_mappark3.md` |
 
 Other folders:
 - `exports/` – data packs sent to Xue (firmware + instructions) and Xue's sensor data (`xue_sensor_data_only/`).
@@ -73,6 +73,8 @@ in the main `.pde` file (every older set is kept in `configureMotors`).
 
 Done: motor stop model, stop-at-line, park after the line (open vs closed loop), edge angle, box-size measurement,
 centring along and across the box (MapPark2: 14 and 18 cm boxes 5/5 inside), first arbitrary-start runs (MapPark3).
-In progress: twin of MapPark3 for the live demo on 2026-11-26; today's lab data are still being added.
+Twin of MapPark2/3/3b with predictions locked for the 2026-11-26 demo (`DigitalTwin_MapPark3`). Today's later lab blocks (E, Xue's D) are still being added.
+
+Note on untethered logs: `dump_flash.py` only accepts state names made of capital letters, so rows from states with digits (e.g. `TURN1`, `TURN2`) land in `non_csv_messages.log`; `DigitalTwin_MapPark3/analysis/coast_stats.py` merges them back.
 
 Use of AI tools: code and analysis were developed with AI assistance (Category 4, as declared in the reports).

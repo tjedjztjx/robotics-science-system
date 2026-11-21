@@ -1,0 +1,6 @@
+box_cm,d_mm,angle_deg,lateral_mm,note
+# live demo starts (inside the twin's success window)
+14,250,10,-44.1,demo 14 nose left 10
+14,200,-10,35.3,demo 14 nose right 10
+18,300,0,15,demo 18 square
+18,200,15,-53.6,demo 18 nose left 15

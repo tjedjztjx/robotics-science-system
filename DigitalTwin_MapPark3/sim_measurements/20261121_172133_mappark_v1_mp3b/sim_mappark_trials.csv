@@ -1,0 +1,9 @@
+trial_num,variant,box_cm,start_d_mm,start_angle_deg,start_lateral_mm,status,a_cm,b_cm,heading_deg,inside,rest_x_from_centre_mm,rest_y_from_centre_mm,edge_angle_est_deg,box_l_mm,note
+1,3b,14.0,150.0,-5.0,48.1,COMPLETE,15.15,5.75,-9.35,yes,9.1,20.7,1.83,141.7,E1
+2,3b,14.0,170.0,-10.0,65.0,TIMEOUT,104.93,2.95,-3.32,no,906.4,43.7,6.91,141.7,E2
+3,3b,14.0,200.0,30.0,-150.5,TIMEOUT,104.78,13.86,-1.85,no,904.8,-66.6,-31.56,141.7,E3
+4,3b,14.0,240.0,10.0,-77.3,COMPLETE,14.14,7.41,-6.63,yes,-1.2,1.9,-10.36,139.5,E4
+5,3b,14.0,320.0,-25.0,184.2,TIMEOUT,69.36,-4.34,-1.96,no,550.6,115.5,23.24,139.5,E5
+6,3b,18.0,200.0,-5.0,-17.5,COMPLETE,16.13,9.78,-7.28,yes,-3.1,0.5,3.53,186.3,E6 (d not noted
+7,3b,18.0,200.0,-15.0,88.6,COMPLETE,19.38,5.80,-9.17,yes,29.6,41.9,12.12,147.6,E7 (d not noted)
+8,3b,18.0,200.0,30.0,-150.5,COMPLETE,16.14,9.82,-8.11,yes,-2.9,0.9,-31.56,186.2,E8 (d not noted)
