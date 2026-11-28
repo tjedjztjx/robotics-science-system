@@ -1,0 +1,19 @@
+box_cm,d_mm,angle_deg,lateral_mm,note,edge
+14,250,-10,24.1,speed sweep hit=-20,bottom
+14,250,-10,44.1,speed sweep hit=0,bottom
+14,250,-10,64.1,speed sweep hit=20,bottom
+14,250,0,-20.0,speed sweep hit=-20,bottom
+14,250,0,0.0,speed sweep hit=0,bottom
+14,250,0,20.0,speed sweep hit=20,bottom
+14,250,10,-64.1,speed sweep hit=-20,bottom
+14,250,10,-44.1,speed sweep hit=0,bottom
+14,250,10,-24.1,speed sweep hit=20,bottom
+18,250,-10,24.1,speed sweep hit=-20,bottom
+18,250,-10,44.1,speed sweep hit=0,bottom
+18,250,-10,64.1,speed sweep hit=20,bottom
+18,250,0,-20.0,speed sweep hit=-20,bottom
+18,250,0,0.0,speed sweep hit=0,bottom
+18,250,0,20.0,speed sweep hit=20,bottom
+18,250,10,-64.1,speed sweep hit=-20,bottom
+18,250,10,-44.1,speed sweep hit=0,bottom
+18,250,10,-24.1,speed sweep hit=20,bottom

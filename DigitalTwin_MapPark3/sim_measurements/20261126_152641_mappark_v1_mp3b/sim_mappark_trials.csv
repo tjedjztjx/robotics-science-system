@@ -1,0 +1,4 @@
+trial_num,variant,box_cm,start_d_mm,start_angle_deg,start_lateral_mm,status,a_cm,b_cm,heading_deg,inside,rest_x_from_centre_mm,rest_y_from_centre_mm,edge_angle_est_deg,box_l_mm,note
+1,3b,14.0,250.0,10.0,-44.1,COMPLETE,14.31,7.59,-6.90,yes,0.5,0.3,-10.48,139.6,demo 14 from the right side nose left 10
+2,3b,14.0,200.0,-10.0,35.3,COMPLETE,14.81,7.76,-9.87,yes,5.8,1.1,6.91,141.7,demo 14 from the right side nose right 10
+3,3b,18.0,250.0,0.0,15.0,COMPLETE,16.15,9.83,-9.20,yes,-2.7,1.6,-3.41,186.2,demo 18 from the bottom square

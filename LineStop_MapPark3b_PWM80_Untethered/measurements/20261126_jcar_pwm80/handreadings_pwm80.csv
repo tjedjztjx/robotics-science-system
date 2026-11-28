@@ -1,0 +1,7 @@
+# provisional mapping: J reported 5 readings; log has 6 trials (s100 t1-t5 and s103 t1). Readings mapped to s100 t1-t5 pending J confirmation
+run,session,trial,box,a_cm,b_cm
+1,s100,1,14,12.2,11.1
+2,s100,2,14,11.4,10.7
+3,s100,3,14,11.4,10.7
+4,s100,4,14,12.3,10.5
+5,s100,5,14,11.6,10.4

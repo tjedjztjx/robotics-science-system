@@ -41,9 +41,9 @@
 ## 采集命令（在 Motors_StepResponse 文件夹运行）
 
 ```
-python capture_trials.py measurements\20261022_sweep --trials 3
-python capture_trials.py measurements\20261022_step_080_160 --trials 5
-python capture_trials.py measurements\20261022_step_160_080 --trials 5
+"C:\Users\pass\.codex\.chatgpt-projects\g-p-6abea47f8b948191b2e10a1bcd75fa26\motors_pilot\.venv\Scripts\python.exe" capture_trials.py measurements\20261022_sweep --trials 3
+"C:\Users\pass\.codex\.chatgpt-projects\g-p-6abea47f8b948191b2e10a1bcd75fa26\motors_pilot\.venv\Scripts\python.exe" capture_trials.py measurements\20261022_step_080_160 --trials 5
+"C:\Users\pass\.codex\.chatgpt-projects\g-p-6abea47f8b948191b2e10a1bcd75fa26\motors_pilot\.venv\Scripts\python.exe" capture_trials.py measurements\20261022_step_160_080 --trials 5
 ```
 
 每批一个新文件夹；同名文件夹已存在会报错，不会覆盖。采集在达到指定次数的 COMPLETE 后自动结束，输出 `step_response_snapshots.csv`、`events.log`、`serial_raw.log`、`non_csv_messages.log`、`metadata.json`。

@@ -1,0 +1,19 @@
+trial_num,variant,box_cm,start_d_mm,start_angle_deg,start_lateral_mm,status,a_cm,b_cm,heading_deg,inside,rest_x_from_centre_mm,rest_y_from_centre_mm,edge_angle_est_deg,box_l_mm,note
+1,3b,14.0,250.0,-10.0,24.1,COMPLETE,15.50,5.92,2.70,yes,12.1,9.0,8.70,141.9,speed sweep hit=-20
+2,3b,14.0,250.0,-10.0,44.1,COMPLETE,15.52,5.87,2.56,yes,12.3,9.6,8.70,141.9,speed sweep hit=0
+3,3b,14.0,250.0,-10.0,64.1,COMPLETE,15.52,3.87,2.56,no,12.3,29.6,8.70,141.9,speed sweep hit=20
+4,3b,14.0,250.0,0.0,-20.0,COMPLETE,15.55,6.24,0.34,yes,12.5,7.8,-1.46,142.0,speed sweep hit=-20
+5,3b,14.0,250.0,0.0,0.0,COMPLETE,15.53,6.11,0.19,yes,12.3,9.2,-1.46,142.0,speed sweep hit=0
+6,3b,14.0,250.0,0.0,20.0,COMPLETE,15.51,5.94,2.49,yes,12.1,9.0,-1.46,142.0,speed sweep hit=20
+7,3b,14.0,250.0,10.0,-64.1,COMPLETE,15.43,6.10,0.17,yes,11.3,9.4,-11.65,142.2,speed sweep hit=-20
+8,3b,14.0,250.0,10.0,-44.1,COMPLETE,15.43,6.12,0.18,yes,11.3,9.2,-11.65,142.2,speed sweep hit=0
+9,3b,14.0,250.0,10.0,-24.1,COMPLETE,15.42,6.15,0.21,yes,11.2,8.8,-11.65,142.2,speed sweep hit=20
+10,3b,18.0,250.0,-10.0,24.1,COMPLETE,17.63,8.33,0.86,yes,11.5,8.3,8.70,184.4,speed sweep hit=-20
+11,3b,18.0,250.0,-10.0,44.1,COMPLETE,17.64,8.33,0.89,yes,11.6,8.2,8.70,186.1,speed sweep hit=0
+12,3b,18.0,250.0,-10.0,64.1,COMPLETE,17.56,7.95,2.59,yes,10.8,10.7,8.70,184.4,speed sweep hit=20
+13,3b,18.0,250.0,0.0,-20.0,COMPLETE,17.63,8.30,0.68,yes,11.5,8.7,-1.46,184.2,speed sweep hit=-20
+14,3b,18.0,250.0,0.0,0.0,COMPLETE,17.63,8.20,2.09,yes,11.6,8.6,0.00,184.2,speed sweep hit=0
+15,3b,18.0,250.0,0.0,20.0,COMPLETE,17.61,8.38,0.57,yes,11.3,8.1,-1.46,184.2,speed sweep hit=20
+16,3b,18.0,250.0,10.0,-64.1,COMPLETE,17.72,8.42,0.56,yes,12.4,7.6,-11.65,184.2,speed sweep hit=-20
+17,3b,18.0,250.0,10.0,-44.1,COMPLETE,17.65,8.31,0.27,yes,11.7,9.0,-11.65,184.2,speed sweep hit=0
+18,3b,18.0,250.0,10.0,-24.1,COMPLETE,17.69,8.33,0.45,yes,12.1,8.6,-11.65,184.2,speed sweep hit=20

@@ -1,0 +1,4 @@
+trial_num,sample_num,timestamp_ms,requested_left_pwm,requested_right_pwm,left_encoder_count,right_encoder_count,dn1,dn2,dn3,dn4,dn5,state
+#CONFIG,0,LineStop_mappark3b_v1,steer_kp=0.200,steer_max_pwm=20,team=HutongRacers,mode=TRIAL,update_ms=10,baseline_ms=1000,drive_timeout_ms=4000,after_stop_ms=2000,drive_pwm=0,confirm_samples=2,slow_pwm=60,target_past_line_mm=130.2,coast_lead_mm=35.0,slow_timeout_ms=3000,thr_dn2=1750,thr_dn3=1408,thr_dn4=1893
+#CMD,0,BOOT_STOP,254,255,0,0,1
+#READY,place_robot_before_line_then_press_button_once

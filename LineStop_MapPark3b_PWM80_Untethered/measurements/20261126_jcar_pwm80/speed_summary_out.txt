@@ -1,0 +1,12 @@
+== LineStop_MapPark3b_PWM80_Untethered/measurements/20261126_jcar_pwm80/s100/events.log
+trial,inner_mm,tape_mm,park_stop_pos,along_pos,along_hdg,side_pos,side_hdg,last_turn_tgt,last_turn_err,final_hdg_est,end
+1,142.8,23.0,127.9,93.9,2.86,-32.8,92.11,0.0,-23.1,23.1,COMPLETE
+2,141.4,23.3,126.1,91.5,2.48,-33.2,91.73,0.0,-24.6,24.6,COMPLETE
+3,142.5,20.3,127.4,92.3,4.0,-28.9,92.49,0.0,-23.3,23.3,COMPLETE
+4,142.0,22.9,128.9,96.4,3.81,-29.0,92.87,0.0,-23.1,23.1,COMPLETE
+5,143.7,20.5,128.4,94.4,4.2,-20.1,93.82,0.0,-23.6,23.6,COMPLETE
+== LineStop_MapPark3b_PWM80_Untethered/measurements/20261126_jcar_pwm80/s103/events.log
+trial,inner_mm,tape_mm,park_stop_pos,along_pos,along_hdg,side_pos,side_hdg,last_turn_tgt,last_turn_err,final_hdg_est,end
+1,142.8,22.9,129.3,96.8,4.0,-15.2,92.87,0.0,-24.8,24.8,COMPLETE
+final_heading_deg t1=-25.4 t2=-25.0 t3=-23.8 t4=-21.9 t5=-22.1
+final_heading_deg t1=-20.0

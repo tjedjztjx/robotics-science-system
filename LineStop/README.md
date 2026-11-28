@@ -39,7 +39,7 @@
 5. **场地**：地上贴一条黑胶带，垂直于前进方向。机器人放在线前约 30–50 cm，摆正车头，前方留足空间，并在 4 s 超时距离内放好挡板或有人看着。
 6. **采集**（在本文件夹运行）：
    ```
-   python capture_trials.py measurements\20261022_line_pwm080 --trials 5
+   "C:\Users\pass\.codex\.chatgpt-projects\g-p-6abea47f8b948191b2e10a1bcd75fa26\motors_pilot\.venv\Scripts\python.exe" capture_trials.py measurements\20261022_line_pwm080 --trials 5
    ```
    每次按键前把机器人放回同一起点。每次停稳后用卷尺量车头（或传感器位置）超过胶带线多远，记在纸上，作为独立参考。采集会在 5 次 COMPLETE/TIMEOUT 后自动结束，输出 `linestop_snapshots.csv`、`events.log`、`serial_raw.log`、`non_csv_messages.log`、`metadata.json`。上传程序时必须先关闭 Serial Monitor 和采集脚本，它们会占用 COM3。
 
@@ -50,7 +50,7 @@
    ```
 8. **分析**（在 LineStop 文件夹运行）：
    ```
-   python analysis\linestop_analysis.py measurements\20261022_line_pwm080 --out analysis\linestop_analysis_output
+   "C:\Users\pass\.codex\.chatgpt-projects\g-p-6abea47f8b948191b2e10a1bcd75fa26\motors_pilot\.venv\Scripts\python.exe" analysis\linestop_analysis.py measurements\20261022_line_pwm080 --out analysis\linestop_analysis_output
    ```
    每次试验输出：触发通道、确认延迟（ms）、停前速度、停后计数、停后轮子行程 mm（r = 16 mm，358.3 counts/rev，即 0.2806 mm/count），以及“第一次看到黑到静止”的轮子行程 mm 和卷尺值。分组汇总只统计 COMPLETE 试验。轮子行程不等于车身位移，地面打滑时两者会不同，所以要和卷尺对比。
 

@@ -1,0 +1,9 @@
+== LineStop_MapPark3b_PWM50_Untethered/measurements/20261126_jcar_pwm50/s098/events.log
+trial,inner_mm,tape_mm,park_stop_pos,along_pos,along_hdg,side_pos,side_hdg,last_turn_tgt,last_turn_err,final_hdg_est,end
+1,141.0,23.1,127.1,111.1,-0.38,-6.6,89.44,0.0,-24.4,24.4,COMPLETE
+2,140.1,23.3,127.4,112.1,-1.33,-11.6,89.82,0.0,-25.9,25.9,COMPLETE
+3,141.0,23.3,127.7,113.2,0.19,-8.8,89.44,0.0,-24.8,24.8,COMPLETE
+4,142.7,21.7,128.1,112.1,0.0,-12.6,89.63,0.0,-25.6,25.6,COMPLETE
+5,141.4,22.0,128.5,113.5,-0.57,-6.0,90.2,0.0,-24.6,24.6,COMPLETE
+6,141.0,23.4,127.1,112.1,-0.38,-11.1,90.77,0.0,-25.4,25.4,COMPLETE
+final_heading_deg t1=5.0 t2=6.7 t3=6.5 t4=5.7 t5=4.4 t6=3.6
