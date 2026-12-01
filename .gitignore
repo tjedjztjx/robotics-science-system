@@ -18,3 +18,7 @@ handoffs/
 notes/contributions.md
 # internal to-do list (team planning notes, laptop only)
 TODO.md
+
+# report packs and helper tools (laptop only)
+exports/Xue_ReportPack_*
+exports/helpers_*/

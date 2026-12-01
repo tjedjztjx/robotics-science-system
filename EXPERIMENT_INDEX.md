@@ -56,7 +56,7 @@
 
 ```powershell
 cd "D:\Bristol\Robotics Science & Systems (TB-1)"
-$py = 'python'   # any Python 3 with requirements.txt installed
+$py = 'C:\Users\pass\.codex\.chatgpt-projects\g-p-6abea47f8b948191b2e10a1bcd75fa26\motors_pilot\.venv\Scripts\python.exe'
 & $py run_all_analysis.py
 ```
 
